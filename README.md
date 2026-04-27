@@ -24,9 +24,11 @@ Then open the `reflections-feedback-helper` folder in VS Code using whichever op
 That's it. Copilot will:
 
 1. **Set up the ADX integration** — creates the Python environment and installs dependencies automatically
-2. **Check your Azure auth** — if you need to sign in, it'll run `az login` for you (sign in with your **@githubazure.com** email when the browser opens)
+2. **Check your Azure auth** — if you need to sign in, it'll walk you through it (Azure CLI `az login` or the VS Code Azure extension, whichever you have). Sign in with your **@githubazure.com** email when the browser opens.
 3. **Verify both MCP connections** (ADX + GitHub) — if something isn't working, it'll offer to troubleshoot or let you skip and continue manually
 4. **Ask what you'd like to do** — start a reflection, write peer feedback, or just pull contributions
+
+> **Azure auth options:** You need at least one of: (a) Azure CLI installed (`brew install azure-cli`) and signed in via `az login`, or (b) the [Azure Account](https://marketplace.visualstudio.com/items?itemName=ms-vscode.azure-account) VS Code extension signed in. Either works.
 
 > **Recommended models:** Claude Opus 4.7, Claude Opus 4.6, or Claude Sonnet 4.6
 
@@ -101,7 +103,7 @@ The MCP server tries credentials in this order:
 | Problem | Fix |
 |---------|-----|
 | Browser opens but login fails | Make sure you're signing in with your **@githubazure.com** email, not @github.com |
-| "No credential could be found" | Run `az login` in terminal with your @githubazure.com account, or let the browser flow complete |
+| "No credential could be found" | Run `az login` (requires Azure CLI: `brew install azure-cli`) with your @githubazure.com account, sign in via the Azure VS Code extension, or let the interactive browser flow complete |
 | Timeout on first query | The first query takes longer because it establishes the connection. Subsequent queries are faster (clients are cached) |
 | Permission denied on cluster | Verify you have access to `gh-analytics.eastus.kusto.windows.net` — ask your manager if unsure |
 
@@ -174,7 +176,7 @@ Then start a new reflection — Copilot will pull fresh data and check for updat
 ## Tips
 
 - **Just say "let's get started"** — Copilot handles all setup and walks you through everything
-- **No terminal commands needed** — Copilot runs everything for you (venv, pip, az login)
+- **No terminal commands needed** — Copilot runs everything for you (venv, pip, and `az login` if Azure CLI is installed)
 - **Verify your numbers** — Always cross-reference ADX data against Zendesk, PowerBI, and Medallia
 - **ADX is optional** — If the MCP server isn't working, Copilot will ask you for metrics manually
 - **Review before submitting** — Always personalize AI-generated content

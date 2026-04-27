@@ -15,10 +15,14 @@ This workspace helps GitHub employees write performance reflections and peer fee
 cd tools && python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
 ```
 
-**Step 2: Azure authentication** — Tell the user:
-> "The MCP server needs your **@githubazure.com** credentials to access the ADX clusters. If you've already signed in via `az login` or the VS Code Azure extension with that account, you're all set. Otherwise, I can run `az login` for you — just confirm and sign in with your **@githubazure.com** email (not @github.com) when the browser opens."
+**Step 2: Azure authentication** — First check whether Azure CLI is installed by running `which az`. Then tell the user:
+> "The MCP server needs your **@githubazure.com** credentials to access the ADX clusters. You have two options: (a) Azure CLI (`az login`) or (b) the VS Code Azure extension. If you've already signed in via either with that account, you're all set."
 
-If the user confirms they need to authenticate, run `az login` in the terminal for them.
+- **If `az` is installed and the user needs to sign in:** offer to run `az login` for them in the terminal (sign in with **@githubazure.com**, not @github.com).
+- **If `az` is NOT installed:** offer two paths and let the user choose:
+  1. Install Azure CLI (`brew install azure-cli`) and then run `az login`.
+  2. Use the VS Code Azure extension instead — install the [Azure Account](https://marketplace.visualstudio.com/items?itemName=ms-vscode.azure-account) extension and sign in via the Accounts icon in the bottom-left of VS Code with their **@githubazure.com** email.
+  3. Skip auth setup and rely on the interactive browser fallback (the Kusto MCP server will pop a browser on the first query).
 
 **Step 3: Verify MCP connections** — After setup (or if `tools/.venv/` already exists), verify **both** MCP servers are connected before proceeding:
 
@@ -30,7 +34,7 @@ If the user confirms they need to authenticate, run `az login` in the terminal f
 **If one or both fail:** Tell the user which connection(s) failed and offer two options:
 > "It looks like **[ADX/GitHub/both]** MCP isn't connected yet. I can help troubleshoot this, or you can skip it and we'll work with whatever data you can provide manually. What would you prefer?"
 
-- **Troubleshoot ADX:** Check Azure auth (`az login`), verify the MCP server config in `.vscode/mcp.json`, refer to README troubleshooting section.
+- **Troubleshoot ADX:** Check Azure auth (`az login` if Azure CLI is installed, or VS Code Azure extension sign-in), verify the MCP server config in `.vscode/mcp.json`, refer to README troubleshooting section.
 - **Troubleshoot GitHub:** Verify the GitHub MCP server is enabled in VS Code's MCP settings, check that the `github` server entry in `.vscode/mcp.json` is correct.
 - **Skip:** Continue without the failed integration — note which data will need to be provided manually (ADX metrics, GitHub contributions, or both) and adjust the workflow accordingly.
 
