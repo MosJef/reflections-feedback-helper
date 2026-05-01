@@ -399,6 +399,55 @@ Exploratory material (support-metrics.md, contributions files, in-chat analysis)
 | "Write feedback for [name]" | Run guided feedback workflow |
 | "Pull my contributions from [dates]" | MCP pull only, save to contributions folder |
 | "Start fresh for next cycle" | Archive current work, clear contribution files |
+| "Stop" / "Pause" | Save all in-progress work (reflection or feedback), summarize what was done, and provide resume instructions |
+| "Resume my reflection" | Load saved reflection progress and continue from where you left off |
+| "Resume feedback for [name]" | Load saved feedback notes and continue drafting |
+| "Resume" / "Continue" | Load any saved in-progress work and continue from the last incomplete step |
+
+---
+
+## Stop / Pause Workflow
+
+When the user says **"stop"**, **"pause"**, **"stop for now"**, or similar:
+
+1. **Save all in-progress work.** Flush any unsaved content to the appropriate files:
+   - Contributions gathered → `reflection/contributions/github_contributions.md` (if not already saved)
+   - Support metrics gathered → `reflection/contributions/support-metrics.md` (if not already saved)
+   - Additional accomplishments → `reflection/contributions/other_accomplishments.md` (if not already saved)
+   - Any in-progress draft → `reflection_draft/in-progress.md` or `feedback_draft/[name]-in-progress.md`
+
+2. **Print a session summary** directly in chat. Use plain text (no markdown headings):
+
+   > Session paused. Here is what was saved:
+   >
+   > - [list each file that was written and a one-line description of its contents]
+   >
+   > To resume, open this workspace in VS Code and say:
+   > - "Resume my reflection" — to continue from where you left off
+   > - "Resume feedback for [name]" — to continue a feedback draft
+   > - "Start my reflection" or "Write feedback for [name]" — to start fresh
+
+3. **Do not discard any gathered data.** All files written in step 1 remain on disk so the user can resume seamlessly in a future session.
+
+---
+
+## Resume Workflow
+
+When the user says **"Resume my reflection"**, **"Resume feedback for [name]"**, **"Resume"**, or **"Continue"**:
+
+1. Check for existing in-progress files:
+   - `reflection/contributions/github_contributions.md`
+   - `reflection/contributions/support-metrics.md`
+   - `reflection/contributions/other_accomplishments.md`
+   - `reflection_draft/in-progress.md`
+   - `feedback_draft/[name]-in-progress.md`
+
+2. Read the files that exist and summarize their contents:
+   > "I found the following saved progress from your last session: [summary]. Would you like to pick up from here, or start fresh?"
+
+3. If the user wants to continue, skip any workflow steps whose output files are already populated and resume at the next incomplete step.
+
+4. If the user wants to start fresh, follow the Cycle Reset Process below.
 
 ---
 
