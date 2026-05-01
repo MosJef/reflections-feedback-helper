@@ -156,6 +156,10 @@ feedback_draft/                  # Generated feedback drafts
 | "Write feedback for [name]" | Full guided feedback workflow |
 | "Pull my contributions from July to December 2025" | Just pull GitHub data |
 | "Start fresh for next cycle" | Archive and reset for new period |
+| "Stop" / "Pause" | Save all in-progress work (reflection or feedback), print a session summary, and give resume instructions |
+| "Resume my reflection" | Load saved reflection progress and continue from where you left off |
+| "Resume feedback for [name]" | Load saved feedback notes and continue drafting |
+| "Resume" / "Continue" | Load any saved in-progress work and continue from the last incomplete step |
 
 ---
 
